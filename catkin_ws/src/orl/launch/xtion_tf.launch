@@ -1,0 +1,16 @@
+<launch>
+  <node pkg="tf2_ros"
+        type="static_transform_publisher"
+        name="base_to_xtion_link"
+        args="0.10 0.0 0.28 0 0 0 base_link xtion_link"/>
+
+  <node pkg="tf2_ros"
+        type="static_transform_publisher"
+        name="xtion_link_to_rgb_optical"
+        args="0 0 0 -1.57079632679 0 -1.57079632679 xtion_link xtion_rgb_optical_frame"/>
+
+  <node pkg="tf2_ros"
+        type="static_transform_publisher"
+        name="xtion_link_to_depth_optical"
+        args="0 0 0 -1.57079632679 0 -1.57079632679 xtion_link xtion_depth_optical_frame"/>
+</launch>

@@ -1,0 +1,29 @@
+<launch>
+  <node pkg="move_base"
+        type="move_base"
+        name="move_base"
+        output="screen"
+        clear_params="true">
+
+    <param name="base_global_planner" value="navfn/NavfnROS"/>
+    <param name="base_local_planner" value="dwa_local_planner/DWAPlannerROS"/>
+
+    <param name="planner_frequency" value="1.0"/>
+    <param name="controller_frequency" value="5.0"/>
+    <param name="planner_patience" value="5.0"/>
+    <param name="controller_patience" value="10.0"/>
+    <param name="conservative_reset_dist" value="1.0"/>
+    <param name="clearing_rotation_allowed" value="true"/>
+    <param name="shutdown_costmaps" value="false"/>
+    <param name="oscillation_timeout" value="10.0"/>
+    <param name="oscillation_distance" value="0.15"/>
+
+    <rosparam file="$(find orl)/config/test/costmap_common_params.yaml" command="load" ns="global_costmap"/>
+    <rosparam file="$(find orl)/config/test/costmap_common_params.yaml" command="load" ns="local_costmap"/>
+
+    <rosparam file="$(find orl)/config/test/local_costmap_lidar_camera_helper.yaml" command="load"/>
+    <rosparam file="$(find orl)/config/test/global_costmap_params.yaml" command="load"/>
+    <rosparam file="$(find orl)/config/test/navfn_global_planner.yaml" command="load"/>
+    <rosparam file="$(find orl)/config/test/dwa_local_planner_camera_helper.yaml" command="load"/>
+  </node>
+</launch>

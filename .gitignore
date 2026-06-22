@@ -1,0 +1,19 @@
+# Результаты сборки ROS / catkin
+**/build/
+**/devel/
+**/install/
+**/logs/
+
+# Данные, создаваемые во время работы робота
+*.bag
+*.db
+*.db-journal
+*.pcd
+*.ply
+*.bt
+
+# Временные файлы редакторов и ОС
+.vscode/
+*.swp
+*~
+.DS_Store
